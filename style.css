@@ -1,0 +1,1815 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Cairo', sans-serif;
+    color: #f8fafc;
+    background:
+        linear-gradient(rgba(8, 15, 29, 0.82), rgba(8, 15, 29, 0.94)),
+        url("background.png") center / cover fixed no-repeat;
+    padding: 35px;
+    direction: rtl;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.start {
+    opacity: 0.6;
+    margin: 20px 0;
+    text-align: center;
+}
+
+/* =========================
+   DATE & TIME
+========================= */
+
+.dateAtime {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.time,
+.date {
+    min-width: 190px;
+    padding: 18px 30px;
+    text-align: center;
+    background: rgba(22, 34, 53, 0.85);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    backdrop-filter: blur(12px);
+    font-size: 26px;
+    font-weight: 800;
+    color: #f87171;
+}
+
+/* =========================
+   TODAY TASKS
+========================= */
+
+.dayTasks {
+    width: min(750px, 100%);
+    margin: 45px auto 35px;
+    padding: 30px;
+    background: rgba(17, 28, 45, 0.92);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 22px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 45px rgba(0,0,0,0.3);
+}
+
+.tasks-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.tasks-header h2 {
+    font-size: 23px;
+    letter-spacing: 1px;
+}
+
+.tasks-header p {
+    color: #8795a8;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+#taskCount {
+    background: #26364b;
+    color: #f07882;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* PROGRESS BAR */
+
+.progress {
+    height: 7px;
+    background: #29384c;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0%;
+    background: #e45d68;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* TASK ITEM */
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #19283b;
+    padding: 17px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    border: 1px solid transparent;
+    transition: 0.3s ease;
+}
+
+.task-item:hover {
+    background: #24364d;
+    border-color: rgba(248, 113, 113, 0.2);
+    transform: translateX(-3px);
+}
+
+.task-item input {
+    width: 18px;
+    height: 18px;
+    accent-color: #e45d68;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.task-name {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.task-item.completed {
+    opacity: 0.7;
+}
+
+.task-item.completed .task-name {
+    text-decoration: line-through;
+    color: #8290a1;
+}
+
+.task-status {
+    color: #f07882;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.task-item.completed .task-status {
+    color: #4ade80;
+}
+
+#taskList:empty::after {
+    content: "لا توجد مهام اليوم";
+    display: block;
+    text-align: center;
+    color: #8795a8;
+    padding: 20px;
+}
+
+/* =========================
+   QUICK ACCESS
+========================= */
+
+body > h2 {
+    text-align: center;
+    font-size: 23px;
+    margin: 30px 0 15px;
+}
+
+.buttuns {
+    width: min(850px, 100%);
+    margin: auto;
+    padding: 20px 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.buttuns button {
+    min-height: 95px;
+    padding: 15px;
+    background: rgba(22, 34, 53, 0.92);
+    color: #f8fafc;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.buttuns button i {
+    display: block;
+    color: #f87171;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.buttuns button:hover {
+    background: #26364b;
+    border-color: #e45d68;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(220,38,38,0.15);
+}
+
+.buttuns button:active {
+    transform: scale(0.97);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .dateAtime {
+        gap: 10px;
+    }
+
+    .time,
+    .date {
+        min-width: 0;
+        width: calc(50% - 5px);
+        padding: 15px 8px;
+        font-size: 19px;
+    }
+
+    .dayTasks {
+        padding: 18px;
+        margin-top: 30px;
+    }
+
+    .tasks-header h2 {
+        font-size: 19px;
+    }
+
+    .task-item {
+        padding: 13px 10px;
+        gap: 10px;
+    }
+
+    .task-name {
+        font-size: 13px;
+    }
+
+    .task-status {
+        font-size: 10px;
+    }
+
+    .buttuns {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .buttuns button {
+        min-height: 85px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 350px) {
+    .buttuns {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   OVERDUE TASKS
+========================= */
+
+.task-group-title {
+    font-size: 16px;
+    color: #f87171;
+    margin: 20px 0 12px;
+}
+
+.overdue-item {
+    border-right: 3px solid #f87171;
+}
+
+.overdue-status {
+    color: #f87171 !important;
+    font-weight: 700;
+}
+
+/* =========================
+   APP SECTIONS
+========================= */
+
+.app-section {
+    width: min(850px, 100%);
+    margin: 30px auto;
+    padding: 25px;
+    background: rgba(17, 28, 45, 0.95);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    animation: sectionShow 0.3s ease;
+}
+
+.app-section h2 {
+    color: #f87171;
+    margin-bottom: 12px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@keyframes sectionShow {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.backBtn {
+    background: #900;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-family: inherit;
+}
+
+/* =========================
+   SCHEDULE
+========================= */
+
+.schedule-header {
+    margin-bottom: 25px;
+}
+
+.schedule-header p {
+    color: #999;
+    margin-top: 8px;
+}
+
+.week-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.day-btn {
+    padding: 14px 5px;
+    border: 1px solid #333;
+    background: #171717;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+}
+
+.day-btn.active {
+    background: #900;
+    border-color: #f33;
+}
+
+.schedule-content {
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.schedule-day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#scheduleTaskList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.schedule-task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #222;
+    padding: 13px;
+    border-radius: 9px;
+}
+
+.schedule-task button {
+    background: transparent;
+    color: #f87171;
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.add-task-box {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.add-task-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    background: #111;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.add-task-box button {
+    padding: 12px;
+    background: #900;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.schedule-task-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    cursor: pointer;
+}
+
+.schedule-task-label input {
+    width: 18px;
+    height: 18px;
+    accent-color: #e11d48;
+    cursor: pointer;
+}
+
+.completed-task {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.schedule-stats {
+    background: #202020;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.stats-numbers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    text-align: center;
+}
+
+.stats-numbers span {
+    font-size: 24px;
+    font-weight: 800;
+    color: #f87171;
+}
+
+.stats-numbers p {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+.schedule-progress {
+    width: 100%;
+    height: 9px;
+    background: #444;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+#scheduleProgressBar {
+    width: 0%;
+    height: 100%;
+    background: #e11d48;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.delete-schedule-task {
+    background: transparent;
+    color: #f87171;
+    border: 1px solid #7f1d1d;
+    border-radius: 7px;
+    padding: 8px 11px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.delete-schedule-task:hover {
+    background: #7f1d1d;
+    color: white;
+}
+
+@media (max-width: 650px) {
+    .week-days {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .add-task-box {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 500px) {
+    .stats-numbers {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =========================
+   REPORT SECTION
+========================= */
+
+.report-header {
+    margin-bottom: 25px;
+}
+
+.report-header p {
+    color: #999;
+    margin-top: 8px;
+}
+
+.report-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.report-card {
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.report-card span {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.report-card h3 {
+    color: #f87171;
+    font-size: 28px;
+    margin-top: 12px;
+}
+
+.report-box {
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.report-box h3 {
+    margin-bottom: 20px;
+}
+
+.report-progress {
+    height: 12px;
+    background: #333;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#reportProgressBar {
+    width: 0%;
+    height: 100%;
+    background: #e11d48;
+    border-radius: 20px;
+    transition: .4s;
+}
+
+#reportMessage {
+    color: #aaa;
+    margin-top: 15px;
+}
+
+.report-day {
+    margin: 15px 0;
+}
+
+.report-day-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.report-day-bar {
+    height: 8px;
+    background: #333;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.report-day-bar div {
+    height: 100%;
+    background: #e11d48;
+    border-radius: 20px;
+}
+
+@media(max-width: 650px) {
+    .report-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =========================
+   BACKLOG SECTION
+========================= */
+
+.backlog-header {
+    margin-bottom: 25px;
+}
+
+.backlog-header p {
+    color: #999;
+    margin-top: 8px;
+}
+
+.backlog-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.backlog-card {
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.backlog-card span {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.backlog-card h3 {
+    color: #f87171;
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+.backlog-form,
+.backlog-list-box {
+    background: #171717;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.backlog-form h3,
+.backlog-list-box h3 {
+    margin-bottom: 20px;
+}
+
+.backlog-form label {
+    display: block;
+    color: #ccc;
+    margin: 15px 0 8px;
+    font-size: 14px;
+}
+
+.backlog-form input,
+.backlog-form select {
+    width: 100%;
+    padding: 13px;
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+}
+
+.backlog-form input:focus,
+.backlog-form select:focus {
+    border-color: #e11d48;
+}
+
+.addBacklogBtn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    background: #be123c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.addBacklogBtn:hover {
+    background: #e11d48;
+}
+
+#backlogList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: #999;
+}
+
+.backlog-lecture {
+    background: #202020;
+    border: 1px solid #383838;
+    border-right: 4px solid #e11d48;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    transition: .3s;
+}
+
+.backlog-lecture:hover {
+    border-color: #e11d48;
+    transform: translateY(-2px);
+}
+
+.backlog-lecture h4 {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.backlog-lecture p {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.backlog-parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.backlog-part {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #292929;
+    border: 1px solid #444;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: #ddd;
+    cursor: pointer;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.backlog-part:has(input:checked) {
+    background: #3b1822;
+    border-color: #e11d48;
+    color: #fca5a5;
+}
+
+.backlog-part input {
+    accent-color: #e11d48;
+    cursor: pointer;
+}
+
+.deleteBacklogBtn {
+    background: transparent;
+    color: #f87171;
+    border: 1px solid #7f1d1d;
+    padding: 9px 15px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: .3s;
+}
+
+.deleteBacklogBtn:hover {
+    background: #7f1d1d;
+    color: white;
+}
+
+.distributeBacklogBtn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 15px;
+    background: linear-gradient(135deg, #7f1d1d, #be123c);
+    color: #fff;
+    border: 1px solid #e11d48;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: .3s ease;
+    box-shadow: 0 4px 15px rgba(225, 29, 72, .15);
+}
+
+.distributeBacklogBtn:hover {
+    background: linear-gradient(135deg, #be123c, #e11d48);
+    box-shadow: 0 5px 20px rgba(225, 29, 72, .3);
+    transform: translateY(-2px);
+}
+
+.distributeBacklogBtn:active {
+    transform: scale(.98);
+}
+
+.distributeBacklogBtn i {
+    font-size: 17px;
+}
+
+@media(max-width: 650px) {
+    .backlog-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    .backlog-lecture {
+        padding: 15px;
+    }
+
+    .backlog-parts {
+        gap: 7px;
+    }
+
+    .backlog-part {
+        padding: 9px 11px;
+    }
+}
+
+/* =========================
+   LECTURES SECTION
+========================= */
+
+.section-header {
+    margin: 25px 0;
+}
+
+.section-header h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.section-header p {
+    color: #aaa;
+}
+
+.lecture-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.lecture-stat {
+    background: #191d2b;
+    border: 1px solid #30364a;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.lecture-stat h3 {
+    color: #e63946;
+    font-size: 28px;
+}
+
+.lecture-stat p {
+    color: #aaa;
+    margin-top: 5px;
+}
+
+.subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.subject-card {
+    background: #191d2b;
+    border: 1px solid #30364a;
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.subject-card:hover {
+    transform: translateY(-4px);
+    border-color: #e63946;
+}
+
+.subject-card i {
+    font-size: 32px;
+    color: #e63946;
+    margin-bottom: 15px;
+}
+
+.subject-card h3 {
+    margin-bottom: 8px;
+}
+
+.subject-card p {
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.subject-card button {
+    background: #a71925;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.subject-card button:hover {
+    background: #d62839;
+}
+
+@media (max-width: 600px) {
+    .subjects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   ADD LECTURE FORM
+========================= */
+
+.add-lecture-form {
+    background: #191d2b;
+    border: 1px solid #30364a;
+    border-radius: 15px;
+    padding: 22px;
+    margin: 25px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.add-lecture-form h3 {
+    color: #fff;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.add-lecture-form input {
+    width: 100%;
+    padding: 13px 15px;
+    background: #101421;
+    border: 1px solid #343b50;
+    border-radius: 9px;
+    color: #fff;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.add-lecture-form input::placeholder {
+    color: #858b9c;
+}
+
+.add-lecture-form input:focus {
+    border-color: #e63946;
+    box-shadow: 0 0 0 3px #e6394620;
+}
+
+.add-lecture-form button {
+    background: #a71925;
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-lecture-form button:hover {
+    background: #d62839;
+    transform: translateY(-2px);
+}
+
+/* LECTURES LIST */
+
+#lecturesList {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+#lecturesList > p {
+    background: #191d2b;
+    border: 1px dashed #414960;
+    border-radius: 12px;
+    padding: 25px;
+    color: #aaa;
+    text-align: center;
+}
+
+.lecture-item {
+    background: #191d2b;
+    border: 1px solid #30364a;
+    border-radius: 13px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.lecture-item:hover {
+    border-color: #e63946;
+}
+
+.lecture-item h3 {
+    color: #fff;
+    font-size: 18px;
+}
+
+.lecture-item p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.lecture-item button {
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    font-family: inherit;
+    cursor: pointer;
+    color: white;
+    background: #30364a;
+    transition: 0.3s;
+}
+
+.lecture-item button:hover {
+    background: #a71925;
+}
+
+.lecture-item a {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #a71925;
+    color: white;
+    padding: 11px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.lecture-item a:hover {
+    background: #d62839;
+}
+
+@media (max-width: 600px) {
+    .add-lecture-form {
+        padding: 16px;
+    }
+
+    .lecture-item {
+        padding: 15px;
+    }
+}
+
+/* =========================
+   POMODORO DESIGN
+========================= */
+
+.pomodoro-header {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.pomodoro-header h2 {
+    font-size: 28px;
+    color: #fff;
+}
+
+.pomodoro-header p {
+    color: #999;
+    margin-top: 8px;
+}
+
+.pomo-modes {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.pomo-mode {
+    padding: 11px 20px;
+    border: 1px solid #343b50;
+    border-radius: 9px;
+    background: #191d2b;
+    color: #aaa;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pomo-mode.active,
+.pomo-mode:hover {
+    background: #a71925;
+    color: white;
+    border-color: #e63946;
+}
+
+/* TOMATO */
+
+.tomato-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 35px 0;
+}
+
+.tomato {
+    width: 230px;
+    height: 210px;
+    position: relative;
+    background: radial-gradient(circle at 35% 25%, #ff7777, #e32232 48%, #990d20 100%);
+    border-radius: 48% 52% 47% 53% / 45% 45% 55% 55%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 15px 35px #e3223230,
+        inset -12px -15px 25px #65081770,
+        inset 8px 8px 20px #ffaaaa50;
+    animation: tomatoFloat 3s ease-in-out infinite;
+}
+
+.tomato::before,
+.tomato::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 70%;
+    background: #ff6b6b20;
+    border-radius: 50%;
+    top: 15%;
+}
+
+.tomato::before {
+    left: 25%;
+    transform: rotate(12deg);
+}
+
+.tomato::after {
+    right: 25%;
+    transform: rotate(-12deg);
+}
+
+.tomato-leaf {
+    position: absolute;
+    top: -17px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65px;
+    height: 35px;
+    background: #3b9b50;
+    clip-path: polygon(
+        50% 100%,
+        0 20%,
+        35% 35%,
+        42% 0,
+        55% 35%,
+        100% 10%,
+        68% 75%
+    );
+    z-index: 2;
+}
+
+.tomato-time {
+    position: relative;
+    z-index: 3;
+    color: white;
+    font-size: 38px;
+    font-weight: 800;
+    text-shadow: 0 3px 10px #650817;
+    font-variant-numeric: tabular-nums;
+}
+
+#pomoStatus {
+    color: #ddd;
+    margin-top: 25px;
+    font-size: 17px;
+}
+
+/* CONTROLS */
+
+.pomo-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.pomo-controls button {
+    background: #a71925;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 13px 18px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pomo-controls button:hover {
+    background: #d62839;
+    transform: translateY(-2px);
+}
+
+.pomo-controls button:nth-child(2) {
+    background: #30364a;
+}
+
+.pomo-controls button:nth-child(3) {
+    background: #242a3a;
+}
+
+/* POMODORO SETTINGS */
+
+.pomo-settings {
+    background: #191d2b;
+    border: 1px solid #30364a;
+    border-radius: 14px;
+    padding: 22px;
+    margin: 30px 0;
+}
+
+.pomo-settings h3 {
+    margin-bottom: 20px;
+    color: white;
+}
+
+.pomo-inputs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.pomo-inputs label {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.pomo-inputs input {
+    width: 100%;
+    background: #101421;
+    border: 1px solid #343b50;
+    border-radius: 8px;
+    padding: 12px;
+    color: white;
+    outline: none;
+    font-family: inherit;
+}
+
+.pomo-inputs input:focus {
+    border-color: #e63946;
+}
+
+.pomo-settings > button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: #a71925;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* SESSIONS */
+
+.pomo-sessions {
+    background: #191d2b;
+    border: 1px solid #30364a;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.pomo-sessions h3 {
+    color: #aaa;
+    margin-bottom: 10px;
+}
+
+.pomo-sessions span {
+    font-size: 32px;
+    font-weight: bold;
+    color: #e63946;
+}
+
+@keyframes tomatoFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@media (max-width: 600px) {
+    .tomato {
+        width: 190px;
+        height: 175px;
+    }
+
+    .tomato-time {
+        font-size: 32px;
+    }
+
+    .pomo-inputs {
+        grid-template-columns: 1fr;
+    }
+
+    .pomo-controls button {
+        flex: 1;
+    }
+}
+
+/* =========================
+   POMODORO SOUND SETTINGS
+========================= */
+
+.pomo-sound-settings {
+    background: #191d2b;
+    border: 1px solid #30364a;
+    border-radius: 14px;
+    padding: 22px;
+    margin: 20px 0;
+}
+
+.pomo-sound-settings h3 {
+    color: white;
+    margin-bottom: 22px;
+}
+
+.pomo-sound-settings h3 i {
+    color: #e63946;
+    margin-left: 8px;
+}
+
+.sound-control {
+    margin-bottom: 22px;
+}
+
+.sound-control label {
+    color: #aaa;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.volume-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #e63946;
+}
+
+.volume-row input {
+    flex: 1;
+    accent-color: #e63946;
+    cursor: pointer;
+}
+
+.volume-row span {
+    color: white;
+    min-width: 45px;
+    text-align: center;
+}
+
+.sound-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ddd;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.sound-toggle input {
+    accent-color: #e63946;
+    width: 17px;
+    height: 17px;
+}
+
+.pomo-sound-settings > button {
+    width: 100%;
+    padding: 12px;
+    background: #a71925;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.pomo-sound-settings > button:hover {
+    background: #d62839;
+}
+
+/* =========================
+   MEDNEX SETTINGS
+========================= */
+
+.settings-card {
+    background: #171b29;
+    border: 1px solid #292f40;
+    border-radius: 16px;
+    padding: 22px;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.settings-card h3 {
+    color: #fff;
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.settings-card h3 i {
+    color: #e63946;
+    margin-left: 8px;
+}
+
+.settings-card p {
+    color: #aaa;
+}
+
+.settings-card label {
+    color: #ddd;
+    font-size: 14px;
+}
+
+.settings-card input[type="text"],
+.settings-card select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 9px;
+    border: 1px solid #343b50;
+    background: #101522;
+    color: white;
+    outline: none;
+    font-family: inherit;
+}
+
+.settings-card input:focus,
+.settings-card select:focus {
+    border-color: #e63946;
+}
+
+.settings-card button {
+    background: #a71928;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.settings-card button:hover {
+    background: #d62839;
+    transform: translateY(-2px);
+}
+
+.setting-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.setting-option input {
+    accent-color: #e63946;
+    width: 17px;
+    height: 17px;
+}
+
+@media (max-width: 600px) {
+    .settings-card {
+        padding: 16px;
+    }
+}
+
+/* =========================
+   MEDNEX LIGHT THEME
+   PRESERVE BACKGROUND IMAGE
+========================= */
+
+body.light-theme {
+    color: #202536;
+
+    /* نفس صورة الخلفية مع إضاءة أخف */
+    background:
+        linear-gradient(
+            rgba(8, 15, 29, 0.45),
+            rgba(8, 15, 29, 0.60)
+        ),
+        url("background.png") center / cover fixed no-repeat;
+}
+
+/* APP SECTIONS */
+
+body.light-theme .app-section {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(220, 225, 235, 0.8);
+    color: #202536;
+}
+
+/* CARDS */
+
+body.light-theme .settings-card,
+body.light-theme .subject-card,
+body.light-theme .lecture-item,
+body.light-theme .lecture-stat,
+body.light-theme .pomo-settings,
+body.light-theme .pomo-sound-settings,
+body.light-theme .report-card,
+body.light-theme .report-box,
+body.light-theme .backlog-card,
+body.light-theme .backlog-form,
+body.light-theme .backlog-list-box {
+    background: rgba(255, 255, 255, 0.93);
+    color: #202536;
+    border-color: #dce1eb;
+}
+
+/* HEADINGS */
+
+body.light-theme h1,
+body.light-theme h2,
+body.light-theme h3,
+body.light-theme h4,
+body.light-theme .settings-card h3,
+body.light-theme .lecture-item h3,
+body.light-theme .backlog-lecture h4,
+body.light-theme .pomodoro-header h2 {
+    color: #202536;
+}
+
+/* TEXT */
+
+body.light-theme p,
+body.light-theme label,
+body.light-theme .lecture-item p,
+body.light-theme .section-header p,
+body.light-theme .schedule-header p,
+body.light-theme .report-header p,
+body.light-theme .backlog-header p {
+    color: #50596b;
+}
+
+/* INPUTS */
+
+body.light-theme input[type="text"],
+body.light-theme input[type="url"],
+body.light-theme input[type="number"],
+body.light-theme select,
+body.light-theme textarea,
+body.light-theme .add-task-box input,
+body.light-theme .backlog-form input,
+body.light-theme .backlog-form select,
+body.light-theme .add-lecture-form input {
+    background: rgba(255, 255, 255, 0.95);
+    color: #202536;
+    border-color: #d5dae5;
+}
+
+/* TASKS */
+
+body.light-theme .dayTasks {
+    background: rgba(255, 255, 255, 0.93);
+    border-color: #dce1eb;
+}
+
+body.light-theme .task-item {
+    background: rgba(245, 247, 251, 0.96);
+    color: #202536;
+    border-color: #e0e4ec;
+}
+
+body.light-theme .task-item:hover {
+    background: #edf0f6;
+}
+
+body.light-theme .task-name {
+    color: #202536;
+}
+
+body.light-theme .task-item.completed .task-name {
+    color: #8290a1;
+}
+
+/* DATE AND TIME */
+
+body.light-theme .time,
+body.light-theme .date {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: #dce1eb;
+    color: #be123c;
+}
+
+/* QUICK ACCESS */
+
+body.light-theme .buttuns button {
+    background: rgba(255, 255, 255, 0.92);
+    color: #202536;
+    border-color: #dce1eb;
+}
+
+body.light-theme .buttuns button:hover {
+    background: #fff;
+}
+
+/* SCHEDULE */
+
+body.light-theme .day-btn {
+    background: rgba(255, 255, 255, 0.92);
+    color: #202536;
+    border-color: #dce1eb;
+}
+
+body.light-theme .schedule-content,
+body.light-theme .schedule-stats {
+    background: rgba(255, 255, 255, 0.93);
+    border-color: #dce1eb;
+    color: #202536;
+}
+
+body.light-theme .schedule-task {
+    background: #f1f3f8;
+    color: #202536;
+}
+
+/* REPORT */
+
+body.light-theme .report-card span,
+body.light-theme .report-day-info,
+body.light-theme #reportMessage {
+    color: #50596b;
+}
+
+/* BACKLOG */
+
+body.light-theme .backlog-lecture {
+    background: rgba(255, 255, 255, 0.94);
+    border-color: #dce1eb;
+}
+
+body.light-theme .backlog-lecture h4 {
+    color: #202536;
+}
+
+body.light-theme .backlog-lecture p {
+    color: #50596b;
+}
+
+body.light-theme .backlog-part {
+    background: #f1f3f8;
+    color: #202536;
+    border-color: #d5dae5;
+}
+
+/* LECTURES */
+
+body.light-theme .add-lecture-form {
+    background: rgba(255, 255, 255, 0.93);
+    border-color: #dce1eb;
+}
+
+body.light-theme .add-lecture-form h3 {
+    color: #202536;
+}
+
+body.light-theme #lecturesList > p {
+    background: rgba(255, 255, 255, 0.93);
+    color: #50596b;
+}
+
+/* POMODORO */
+
+body.light-theme .pomo-mode {
+    background: rgba(255, 255, 255, 0.92);
+    color: #202536;
+    border-color: #dce1eb;
+}
+
+body.light-theme .pomo-mode.active {
+    background: #a71925;
+    color: white;
+}
+
+body.light-theme #pomoStatus {
+    color: #202536;
+}
+
+body.light-theme .pomo-sessions {
+    background: rgba(255, 255, 255, 0.93);
+    border-color: #dce1eb;
+}
+
+body.light-theme .pomo-sessions h3 {
+    color: #50596b;
+}
+
+body.light-theme .volume-row span {
+    color: #202536;
+}
+
+body.light-theme .sound-toggle {
+    color: #50596b;
+}
+
+/* BACK BUTTON */
+
+body.light-theme .backBtn {
+    background: rgba(255, 255, 255, 0.92);
+    color: #202536;
+}
+
+/* KEEP TOMATO COLORS */
+
+body.light-theme .tomato {
+    color: white;
+}

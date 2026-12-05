@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MEDNEX</title>
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <h1>MEDNEX</h1>
+    <hr class="start">
+
+    <!-- HOME -->
+    <div id="homeSection">
+
+        <div class="dateAtime">
+            <div class="time" id="clock"></div>
+            <div class="date" id="date"></div>
+        </div>
+
+        <div class="dayTasks">
+            <div class="tasks-header">
+                <div>
+                    <h2>TODAY'S TASKS</h2>
+                    <p>Your daily schedule</p>
+                </div>
+                <span id="taskCount">0 / 0</span>
+            </div>
+
+            <div class="progress">
+                <div id="progressBar"></div>
+            </div>
+
+            <div id="taskList"></div>
+        </div>
+
+        <h2>QUICK ACCESS</h2>
+
+        <div class="buttuns">
+
+            <button class="nav-btn" id="scheduleBtn">
+                <i class="fa-solid fa-calendar-days"></i>
+                جدول المذاكرة
+            </button>
+
+            <button class="nav-btn" id="lecturesBtn">
+                <i class="fa-solid fa-book-open"></i>
+                المحاضرات
+            </button>
+
+            <button class="nav-btn" id="reportBtn">
+                <i class="fa-solid fa-chart-line"></i>
+                تقرير الأداء
+            </button>
+
+            <button class="nav-btn" id="backlogBtn">
+                <i class="fa-solid fa-layer-group"></i>
+                التراكمات
+            </button>
+
+            <button class="nav-btn" id="pomodoroBtn">
+                <i class="fa-solid fa-stopwatch"></i>
+                Pomodoro
+            </button>
+
+            <button class="nav-btn" id="settingsBtn">
+                <i class="fa-solid fa-gear"></i>
+                الإعدادات
+            </button>
+
+        </div>
+    </div>
+
+    <div id="sectionsContainer">
+
+        <!-- SCHEDULE -->
+        <section id="scheduleSection" class="app-section hidden">
+
+            <button class="backBtn" onclick="goHome()">
+                <i class="fa-solid fa-arrow-right"></i>
+                الرئيسية
+            </button>
+
+            <div class="schedule-header">
+                <h2>جدول المذاكرة</h2>
+                <p>خطط أسبوعك وتابع إنجازك</p>
+            </div>
+
+            <div class="week-days" id="weekDays">
+                <button class="day-btn" data-day="0">السبت</button>
+                <button class="day-btn" data-day="1">الأحد</button>
+                <button class="day-btn" data-day="2">الإثنين</button>
+                <button class="day-btn" data-day="3">الثلاثاء</button>
+                <button class="day-btn" data-day="4">الأربعاء</button>
+                <button class="day-btn" data-day="5">الخميس</button>
+                <button class="day-btn" data-day="6">الجمعة</button>
+            </div>
+
+            <div class="schedule-content">
+
+                <div class="schedule-day-header">
+                    <h3 id="selectedDayName">السبت</h3>
+                    <span id="scheduleTaskCount">0 / 0 مكتمل</span>
+                </div>
+
+                <div class="schedule-stats">
+
+                    <div class="stats-numbers">
+                        <div>
+                            <span id="totalTasks">0</span>
+                            <p>إجمالي المهام</p>
+                        </div>
+
+                        <div>
+                            <span id="completedTasks">0</span>
+                            <p>مكتملة</p>
+                        </div>
+
+                        <div>
+                            <span id="remainingTasks">0</span>
+                            <p>متبقية</p>
+                        </div>
+
+                        <div>
+                            <span id="completionRate">0%</span>
+                            <p>نسبة الإنجاز</p>
+                        </div>
+                    </div>
+
+                    <div class="schedule-progress">
+                        <div id="scheduleProgressBar"></div>
+                    </div>
+
+                </div>
+
+                <div id="scheduleTaskList"></div>
+
+                <div class="add-task-box">
+                    <input type="text" id="newScheduleTask" placeholder="اكتب المهمة الجديدة...">
+
+                    <button id="addScheduleTask">
+                        <i class="fa-solid fa-plus"></i>
+                        إضافة مهمة
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- LECTURES -->
+        <section id="lecturesSection" class="app-section hidden">
+
+            <button class="backBtn" onclick="goHome()">الرئيسية</button>
+
+            <div class="section-header">
+                <h2>مكتبة المحاضرات</h2>
+                <p>نظّم محاضراتك وتابع تقدمك في كل مادة.</p>
+            </div>
+
+            <div class="lecture-stats">
+                <div class="lecture-stat">
+                    <h3 id="totalLectures">0</h3>
+                    <p>إجمالي المحاضرات</p>
+                </div>
+
+                <div class="lecture-stat">
+                    <h3 id="completedLectures">0</h3>
+                    <p>تمت مشاهدتها</p>
+                </div>
+            </div>
+
+            <div class="subjects-grid">
+
+                <div class="subject-card physics">
+                    <i class="fa-solid fa-atom"></i>
+                    <h3>الفيزياء</h3>
+                    <p id="physicsCount">0 محاضرة</p>
+                    <button onclick="openSubject('physics')">عرض المحاضرات</button>
+                </div>
+
+                <div class="subject-card arabic">
+                    <i class="fa-solid fa-book"></i>
+                    <h3>اللغة العربية</h3>
+                    <p id="arabicCount">0 محاضرة</p>
+                    <button onclick="openSubject('arabic')">عرض المحاضرات</button>
+                </div>
+
+                <div class="subject-card english">
+                    <i class="fa-solid fa-language"></i>
+                    <h3>اللغة الإنجليزية</h3>
+                    <p id="englishCount">0 محاضرة</p>
+                    <button onclick="openSubject('english')">عرض المحاضرات</button>
+                </div>
+
+                <div class="subject-card history">
+                    <i class="fa-solid fa-landmark"></i>
+                    <h3>التاريخ</h3>
+                    <p id="historyCount">0 محاضرة</p>
+                    <button onclick="openSubject('history')">عرض المحاضرات</button>
+                </div>
+
+            </div>
+
+            <div id="subjectLectures" class="hidden">
+                <button onclick="closeSubject()" class="backBtn">رجوع للمواد</button>
+                <h2 id="subjectTitle"></h2>
+
+                <div class="add-lecture-form">
+
+                    <h3>إضافة محاضرة جديدة</h3>
+
+                    <input type="text" id="lectureName" placeholder="اسم المحاضرة">
+
+                    <input type="text" id="lectureTeacher" placeholder="اسم المدرس">
+
+                    <input type="url" id="lectureLink" placeholder="رابط المحاضرة (اختياري)">
+
+                    <button onclick="addLecture()">
+                        <i class="fa-solid fa-plus"></i>
+                        إضافة المحاضرة
+                    </button>
+
+                </div>
+
+                <div id="lecturesList"></div>
+            </div>
+
+        </section>
+
+        <!-- REPORT -->
+        <section id="reportSection" class="app-section hidden">
+
+            <button class="backBtn" onclick="goHome()">الرئيسية</button>
+
+            <div class="report-header">
+                <h2>تقرير الأداء</h2>
+                <p>تابع إنجازاتك ومستوى تقدمك في MEDNEX.</p>
+            </div>
+
+            <div class="report-cards">
+
+                <div class="report-card">
+                    <span>إجمالي المهام</span>
+                    <h3 id="reportTotal">0</h3>
+                </div>
+
+                <div class="report-card">
+                    <span>المهام المكتملة</span>
+                    <h3 id="reportCompleted">0</h3>
+                </div>
+
+                <div class="report-card">
+                    <span>المهام المتبقية</span>
+                    <h3 id="reportRemaining">0</h3>
+                </div>
+
+                <div class="report-card">
+                    <span>نسبة الإنجاز</span>
+                    <h3 id="reportRate">0%</h3>
+                </div>
+
+            </div>
+
+            <div class="report-box">
+                <h3>إنجاز اليوم</h3>
+                <div class="report-progress">
+                    <div id="reportProgressBar"></div>
+                </div>
+                <p id="reportMessage">ابدأ إنجاز مهامك!</p>
+            </div>
+
+            <div class="report-box">
+                <h3>أداء آخر 7 أيام</h3>
+                <div id="weeklyReport"></div>
+            </div>
+
+        </section>
+
+        <!-- BACKLOG -->
+        <section id="backlogSection" class="app-section hidden">
+
+            <button class="backBtn" onclick="goHome()">الرئيسية</button>
+
+            <div class="backlog-header">
+                <h2>التراكمات</h2>
+                <p>نظم محاضراتك المتراكمة وتابع إنجازك.</p>
+            </div>
+
+            <div class="backlog-stats">
+
+                <div class="backlog-card">
+                    <span>إجمالي المحاضرات</span>
+                    <h3 id="backlogTotal">0</h3>
+                </div>
+
+                <div class="backlog-card">
+                    <span>الأجزاء المكتملة</span>
+                    <h3 id="backlogCompleted">0</h3>
+                </div>
+
+                <div class="backlog-card">
+                    <span>الأجزاء المتبقية</span>
+                    <h3 id="backlogRemaining">0</h3>
+                </div>
+
+            </div>
+
+            <!-- ADD BACKLOG -->
+            <div class="backlog-form">
+
+                <h3>إضافة محاضرة متراكمة</h3>
+
+                <label for="backlogName">اسم المحاضرة</label>
+                <input type="text" id="backlogName" placeholder="مثال: قوانين نيوتن">
+
+                <label for="backlogSubject">المادة</label>
+
+                <select id="backlogSubject">
+                    <option value="">اختر المادة</option>
+                    <option value="فيزياء">فيزياء</option>
+                    <option value="عربي">عربي</option>
+                    <option value="إنجليزي">إنجليزي</option>
+                    <option value="تاريخ">تاريخ</option>
+                </select>
+
+                <label for="backlogParts">عدد أجزاء المحاضرة</label>
+                <input type="number" id="backlogParts" min="1" max="50" placeholder="مثال: 3">
+
+                <button onclick="addBacklog()" class="addBacklogBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    إضافة المحاضرة
+                </button>
+
+                <button onclick="distributeBacklog()" class="distributeBacklogBtn">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    توزيع التراكمات تلقائيًا
+                </button>
+
+            </div>
+
+            <!-- BACKLOG LIST -->
+            <div class="backlog-list-box">
+
+                <h3>قائمة التراكمات</h3>
+
+                <div id="backlogList">
+                    <p>لا توجد محاضرات متراكمة حتى الآن.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- POMODORO -->
+        <section id="pomodoroSection" class="app-section hidden">
+
+            <button class="backBtn" onclick="goHome()">الرئيسية</button>
+
+            <div class="pomodoro-header">
+                <h2>Pomodoro Timer</h2>
+                <p>ركّز في مهمتك واترك الباقي للمؤقت.</p>
+            </div>
+
+            <!-- MODES -->
+            <div class="pomo-modes">
+                <button class="pomo-mode active" data-mode="focus" onclick="setPomoMode('focus')">
+                    تركيز
+                </button>
+
+                <button class="pomo-mode" data-mode="short" onclick="setPomoMode('short')">
+                    راحة قصيرة
+                </button>
+
+                <button class="pomo-mode" data-mode="long" onclick="setPomoMode('long')">
+                    راحة طويلة
+                </button>
+            </div>
+
+            <!-- TOMATO TIMER -->
+            <div class="tomato-container">
+
+                <div class="tomato">
+                    <div class="tomato-leaf"></div>
+                    <div class="tomato-time" id="pomoTime">25:00</div>
+                </div>
+
+                <p id="pomoStatus">وقت التركيز</p>
+
+            </div>
+
+            <!-- CONTROLS -->
+            <div class="pomo-controls">
+
+                <button id="pomoStart" onclick="startPomodoro()">
+                    <i class="fa-solid fa-play"></i>
+                    تشغيل
+                </button>
+
+                <button onclick="pausePomodoro()">
+                    <i class="fa-solid fa-pause"></i>
+                    إيقاف مؤقت
+                </button>
+
+                <button onclick="resetPomodoro()">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    إعادة
+                </button>
+
+            </div>
+
+            <!-- SETTINGS -->
+            <div class="pomo-settings">
+
+                <h3>إعدادات الوقت</h3>
+
+                <div class="pomo-inputs">
+
+                    <label>
+                        التركيز بالدقائق
+                        <input type="number" id="focusMinutes" value="25" min="1" max="180">
+                    </label>
+
+                    <label>
+                        الراحة القصيرة
+                        <input type="number" id="shortMinutes" value="5" min="1" max="60">
+                    </label>
+
+                    <label>
+                        الراحة الطويلة
+                        <input type="number" id="longMinutes" value="15" min="1" max="90">
+                    </label>
+
+                </div>
+
+                <button onclick="savePomoSettings()">
+                    حفظ الإعدادات
+                </button>
+
+            </div>
+
+
+            <!-- SOUND SETTINGS -->
+            <div class="pomo-sound-settings">
+
+                <h3>
+                    <i class="fa-solid fa-volume-high"></i>
+                    إعدادات الصوت
+                </h3>
+
+                <div class="sound-control">
+                    <label for="pomoVolume">مستوى الصوت</label>
+
+                    <div class="volume-row">
+                        <i class="fa-solid fa-volume-low"></i>
+
+                        <input type="range" id="pomoVolume" min="0" max="100" value="60">
+
+                        <span id="volumeValue">60%</span>
+                    </div>
+                </div>
+
+                <label class="sound-toggle">
+                    <input type="checkbox" id="pomoSoundEnabled" checked>
+                    تفعيل أصوات المؤقت
+                </label>
+
+                <button onclick="testPomoSound()">
+                    <i class="fa-solid fa-play"></i>
+                    تجربة الصوت
+                </button>
+
+            </div>
+
+
+            <!-- SESSIONS -->
+            <div class="pomo-sessions">
+                <h3>الجلسات المكتملة</h3>
+                <span id="pomoSessions">0</span>
+            </div>
+
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settingsSection" class="app-section hidden">
+
+            <button class="backBtn" onclick="goHome()">الرئيسية</button>
+
+            <div class="section-header">
+                <h2>إعدادات MEDNEX</h2>
+                <p>تحكم في تجربتك وخصص التطبيق بالطريقة المناسبة لك.</p>
+            </div>
+
+            <!-- PROFILE -->
+            <div class="settings-card">
+                <h3><i class="fa-solid fa-user"></i> الملف الشخصي</h3>
+
+                <label for="userName">اسم المستخدم</label>
+                <input type="text" id="userName" placeholder="اكتب اسمك">
+
+                <button onclick="saveUserSettings()">حفظ الاسم</button>
+            </div>
+
+            <!-- APPEARANCE -->
+            <div class="settings-card">
+                <h3><i class="fa-solid fa-palette"></i> المظهر</h3>
+
+                <label for="themeSelect">نظام الألوان</label>
+                <select id="themeSelect">
+                    <option value="dark">الوضع الداكن</option>
+                    <option value="light">الوضع الفاتح</option>
+                </select>
+
+                <button onclick="saveThemeSettings()">تطبيق المظهر</button>
+            </div>
+
+            <!-- NOTIFICATIONS -->
+            <div class="settings-card">
+                <h3><i class="fa-solid fa-bell"></i> التنبيهات</h3>
+
+                <label class="setting-option">
+                    <input type="checkbox" id="notificationsEnabled" checked>
+                    تفعيل التنبيهات
+                </label>
+
+                <label class="setting-option">
+                    <input type="checkbox" id="soundsEnabled" checked>
+                    تفعيل الأصوات
+                </label>
+
+                <button onclick="saveNotificationSettings()">حفظ التنبيهات</button>
+            </div>
+
+            <!-- DATA -->
+            <div class="settings-card">
+                <h3><i class="fa-solid fa-database"></i> إدارة البيانات</h3>
+
+                <p>احتفظ بنسخة احتياطية من بيانات MEDNEX.</p>
+
+                <button onclick="exportMednexData()">
+                    <i class="fa-solid fa-download"></i>
+                    تصدير نسخة احتياطية
+                </button>
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
